@@ -1,15 +1,16 @@
 
+mod common_ops;
 use tensorflow::{Graph, Session, SessionOptions, Tensor};
 
 // base example
-fn baseExample() {
-    println!("baseExample");
+fn base_example() {
+    println!("base example");
     let values: Vec<u64> = (0..100000).collect();
     let t = Tensor::new(&[2, 50000]).with_values(&values).unwrap();
     dbg!(t);
 }
 
-fn tensorExample() -> Result<(), Box<dyn std::error::Error>> {
+fn tensor_example() -> Result<(), Box<dyn std::error::Error>> {
     println!("--- 基础张量操作 ---");
     // 1. 创建一个张量 (Tensor)
     // 形状为 [2, 3] 的二维矩阵，即 2 行 3 列
@@ -54,12 +55,27 @@ fn tensorExample() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn main() {
-    println!("base example");
-    baseExample();
+    let base_example_enabled = false;
+    if base_example_enabled {
+        println!("base example");
+        base_example();
+    }
 
 
     println!("Hello, TensorFlow Rust!");
-    if let Err(e) = tensorExample() {
+    if let Err(e) = tensor_example() {
         eprintln!("Error: {}", e);
+    }
+
+    if let Err(e) = common_ops::matmul_example() {
+        eprintln!("Error in matmul_example: {}", e);
+    }
+    
+    if let Err(e) = common_ops::sub_and_mul_example() {
+        eprintln!("Error in sub_and_mul_example: {}", e);
+    }
+
+    if let Err(e) = common_ops::reduce_sum_example() {
+        eprintln!("Error in reduce_sum_example: {}", e);
     }
 }
